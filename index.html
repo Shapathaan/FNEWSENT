@@ -21,15 +21,15 @@
 <style>
 :root{color-scheme:dark;--ink:#090608;--wine:#2a0912;--gold:#d4af37;--cream:#fbf1d5;--red:#b3121f;--glass:rgba(255,255,255,.055)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100svh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:radial-gradient(120% 90% at 50% 30%,var(--wine),var(--ink) 72%) fixed var(--ink);overflow-x:hidden;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+body{min-height:100svh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:radial-gradient(120% 90% at 50% 30%,var(--wine),var(--ink) 72%) var(--ink);overflow-x:hidden;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
 main{display:grid;gap:22px;justify-items:center;max-width:1040px;margin:auto}
 .stage{position:relative;perspective:1100px;width:min(100%,440px,calc(84svh * 9 / 16));min-width:min(100%,280px)}
-.glow{position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,55,.34),rgba(179,18,31,.2) 55%,transparent);filter:blur(28px);pointer-events:none}
+.glow{position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,55,.34),rgba(179,18,31,.2) 55%,transparent);pointer-events:none}
 .card{position:relative;aspect-ratio:899/1600;border-radius:18px;overflow:hidden;background:var(--wine);border:1px solid var(--gold);box-shadow:0 0 0 5px var(--ink),0 0 0 6px rgba(212,175,55,.45),0 34px 70px rgba(0,0,0,.65);touch-action:pan-y;will-change:transform}
 .card img,.card canvas,.sheen{position:absolute;inset:0;width:100%;height:100%}
 .card img{object-fit:contain}
 .card canvas,.sheen{pointer-events:none}
-.sheen{mix-blend-mode:screen;background:linear-gradient(115deg,transparent 38%,rgba(255,236,170,.2) 48%,rgba(255,255,255,.3) 50%,rgba(255,236,170,.14) 53%,transparent 63%);background-size:260% 100%;background-position:var(--sx,120%) 0}
+.sheen{background:linear-gradient(115deg,transparent 38%,rgba(255,236,170,.2) 48%,rgba(255,255,255,.3) 50%,rgba(255,236,170,.14) 53%,transparent 63%);transform:translate3d(120%,0,0)}
 .fallback{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:24px;line-height:1.6}
 .card.missing .fallback{display:grid}
 .card.missing img{display:none}
@@ -38,7 +38,7 @@ h1{font:700 clamp(2rem,8vw,3.3rem)/1.08 Didot,"Bodoni 72",Georgia,serif;text-wra
 h1 span{display:inline-block;background:linear-gradient(180deg,#fff5cc,var(--gold) 55%,#9b7718);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * .11s)}
 @keyframes rise{0%,70%,100%{transform:none}35%{transform:translateY(-.13em)}}
 .tag{font:italic 1.15rem Georgia,serif}
-nav{display:grid;gap:10px;padding:12px;border:1px solid rgba(212,175,55,.5);border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav{display:grid;gap:10px;padding:12px;border:1px solid rgba(212,175,55,.5);border-radius:20px;background:var(--glass);}
 nav a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(212,175,55,.65);box-shadow:0 5px 0 rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.3,2.2,.5,1),box-shadow .15s,filter .15s}
 nav a:hover{filter:brightness(1.18)}
 nav a:active{transform:translateY(5px) scale(.975);box-shadow:0 0 0 rgba(0,0,0,.55);transition-duration:.06s}
@@ -64,11 +64,10 @@ main{width:100%;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
 .panel{justify-self:start}
 }
 
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-.stage::before{content:"";position:absolute;inset:-5px;border-radius:23px;background:conic-gradient(from var(--a),#d4af37,#fff6c8,#b3121f,#2a0912,#d4af37,#fff6c8,#b3121f,#d4af37);animation:spin 3.5s linear infinite}
-@keyframes spin{to{--a:360deg}}
+.stage::before{content:"";position:absolute;inset:-5px;border-radius:23px;background:conic-gradient(#d4af37,#fff6c8,#b3121f,#2a0912,#d4af37,#fff6c8,#b3121f,#d4af37);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
 .card{box-shadow:0 34px 70px rgba(0,0,0,.65),0 0 45px rgba(212,175,55,.4)}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mix-blend-mode:screen}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #gate{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:20px;border:0;background:radial-gradient(circle,#4a1020,#090608 70%);cursor:pointer;transition:opacity .7s,transform .7s,visibility .7s}
 #gate b{font:700 clamp(5rem,28vw,9rem)/1 Didot,Georgia,serif;color:var(--gold);text-shadow:0 0 35px rgba(212,175,55,.8);animation:beat 1.4s ease-in-out infinite}
 #gate span{padding:14px 28px;border:1px solid var(--gold);border-radius:99px;font-weight:700}
@@ -165,7 +164,7 @@ nav a::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;tra
     img.style.transform = `translate(${-x * 4}px,${-y * 4}px) scale(1.02)`;
     glow.style.transform = `translate(${-x * 26}px,${-y * 26}px)`;
     // Sheen sweeps on its own and shifts with the tilt
-    sheen.style.setProperty('--sx', `${120 - ((now / 45) % 240) - x * 35}%`);
+    sheen.style.transform = `translate3d(${((now / 22) % 320) - 160 - x * 25}%,0,0)`;
 
     ctx.clearRect(0, 0, w, h);
     bits.forEach((p, i) => {
