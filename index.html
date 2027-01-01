@@ -53,12 +53,6 @@ button,input,summary{font:inherit;color:inherit}
 .toggle i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
 .toggle[aria-checked=true] i{background:var(--gold)}
 .toggle[aria-checked=true] i::after{left:21px}
-details{text-align:left;border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:12px 14px;background:var(--glass)}
-summary{cursor:pointer}
-details label{display:block;margin-top:12px;font-size:.9rem}
-details input{width:100%;margin-top:6px;padding:9px;border-radius:8px;border:1px solid rgba(212,175,55,.4);background:var(--ink)}
-details button{margin:10px 8px 0 0;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:transparent;cursor:pointer}
-#status{margin-top:8px;font-size:.85rem;min-height:1.2em}
 .still h1 span{animation:none}
 .still nav a{transition:none}
 .still nav a:active{transform:none}
@@ -69,6 +63,27 @@ main{width:100%;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
 .stage{justify-self:end}
 .panel{justify-self:start}
 }
+
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.stage::before{content:"";position:absolute;inset:-5px;border-radius:23px;background:conic-gradient(from var(--a),#d4af37,#fff6c8,#b3121f,#2a0912,#d4af37,#fff6c8,#b3121f,#d4af37);animation:spin 3.5s linear infinite}
+@keyframes spin{to{--a:360deg}}
+.card{box-shadow:0 34px 70px rgba(0,0,0,.65),0 0 45px rgba(212,175,55,.4)}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mix-blend-mode:screen}
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:20px;border:0;background:radial-gradient(circle,#4a1020,#090608 70%);cursor:pointer;transition:opacity .7s,transform .7s,visibility .7s}
+#gate b{font:700 clamp(5rem,28vw,9rem)/1 Didot,Georgia,serif;color:var(--gold);text-shadow:0 0 35px rgba(212,175,55,.8);animation:beat 1.4s ease-in-out infinite}
+#gate span{padding:14px 28px;border:1px solid var(--gold);border-radius:99px;font-weight:700}
+#gate.gone{opacity:0;transform:scale(1.7);visibility:hidden}
+@keyframes beat{50%{transform:scale(1.09)}}
+.enter .stage{animation:enter 1.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes enter{from{opacity:0;transform:perspective(900px) translateZ(-900px) rotateY(-360deg)}to{opacity:1;transform:none}}
+.enter nav a{animation:fly .8s cubic-bezier(.2,1.6,.4,1) backwards}
+.enter nav a:nth-child(1){animation-delay:.9s}.enter nav a:nth-child(2){animation-delay:1.05s}.enter nav a:nth-child(3){animation-delay:1.2s}
+@keyframes fly{from{opacity:0;translate:0 60px;scale:.6}}
+nav a{position:relative;overflow:hidden}
+nav a::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes shine{55%,100%{left:130%}}
+.still #sky,.still nav a::after{display:none}
+.still .stage,.still .stage::before,.still nav a,.still #gate b{animation:none}
 </style>
 </head>
 <body>
@@ -77,7 +92,7 @@ main{width:100%;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
     <div class="glow" id="glow"></div>
     <div class="card" id="card">
       <img id="banner" src="./assets/new-year-banner.jpg" alt="F News greeting: Happy New Year 2027, with fireworks over a city skyline. Every story matters.">
-      <div class="fallback">Banner not found.<br>Add assets/new-year-banner.jpg, or choose the image in Preview settings.</div>
+      <div class="fallback">Banner not found.<br>Add assets/new-year-banner.jpg.</div>
       <canvas id="foil" aria-hidden="true"></canvas>
       <div class="sheen" id="sheen"></div>
     </div>
@@ -87,26 +102,18 @@ main{width:100%;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
     <h1 aria-label="Happy New Year 2027"><span style="--i:0">Happy</span> <span style="--i:1">New</span> <span style="--i:2">Year</span> <span style="--i:3">2027</span></h1>
     <p class="tag">Every story matters. Follow ours.</p>
     <nav aria-label="Follow F News">
-      <a class="yt" data-url="https://youtube.com/@yourchannel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .5-4.800 31 31 0 0 0-.5-4.800zM9.700 15.300V8.700l5.800 3.300z"/></svg>Watch on YouTube</a>
-      <a class="ig" data-url="https://instagram.com/yourhandle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg>Follow on Instagram</a>
-      <a class="fb" data-url="https://facebook.com/yourpage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 22v-8h2.800l.5-3.500h-3.300V8.300c0-1 .4-1.800 1.900-1.800H17V3.400a20 20 0 0 0-2.600-.2c-2.700 0-4.400 1.600-4.400 4.500v2.800H7V14h3v8z"/></svg>Like on Facebook</a>
+      <a class="yt" data-url="https://youtube.com/@fnews1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .5-4.800 31 31 0 0 0-.5-4.800zM9.700 15.300V8.700l5.800 3.300z"/></svg>Watch on YouTube</a>
+      <a class="ig" data-url="https://www.instagram.com/fnewsofficial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg>Follow on Instagram</a>
+      <a class="fb" data-url="https://www.facebook.com/share/1NH29u3paL/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 22v-8h2.800l.5-3.500h-3.300V8.300c0-1 .4-1.800 1.900-1.800H17V3.400a20 20 0 0 0-2.600-.2c-2.700 0-4.400 1.600-4.400 4.500v2.800H7V14h3v8z"/></svg>Like on Facebook</a>
     </nav>
     <button class="toggle" id="toggle" type="button" role="switch" aria-checked="true"><span id="toggleText">4DX Motion: ON</span><i aria-hidden="true"></i></button>
-    <details>
-      <summary>Preview settings</summary>
-      <label>Choose a banner file<input type="file" id="file" accept="image/*"></label>
-      <label>Or paste an https image link<input type="url" id="url" placeholder="https://"></label>
-      <button type="button" id="apply">Use link</button><button type="button" id="reset">Restore default</button>
-      <p id="status" role="status"></p>
-    </details>
   </section>
 </main>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const card = $('card'), img = $('banner'), glow = $('glow'), sheen = $('sheen'),
-        canvas = $('foil'), ctx = canvas.getContext('2d'), toggle = $('toggle'), status = $('status');
-  const DEFAULT_SRC = './assets/new-year-banner.jpg';
+        canvas = $('foil'), ctx = canvas.getContext('2d'), toggle = $('toggle');
 
   // Returns a normalised URL only when it parses and uses https
   const safeHttps = value => {
@@ -121,35 +128,9 @@ main{width:100%;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
     a.href = href;
   });
 
-  // Banner override
-  let blobUrl = null;
-  const setBanner = (src, message) => {
-    card.classList.remove('missing');
-    if (blobUrl && blobUrl !== src) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
-    img.src = src;
-    status.textContent = message;
-  };
   const failed = () => card.classList.add('missing');
   img.addEventListener('error', failed);
-  img.addEventListener('load', () => card.classList.remove('missing'));
   if (img.complete && !img.naturalWidth) failed();
-  $('file').addEventListener('change', e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    if (!f.type.startsWith('image/')) { status.textContent = 'Choose an image file.'; return; }
-    const next = URL.createObjectURL(f);
-    setBanner(next, 'Previewing your file.');
-    blobUrl = next;
-  });
-  $('apply').addEventListener('click', () => {
-    const href = safeHttps($('url').value.trim());
-    if (href) setBanner(href, 'Previewing your link.');
-    else status.textContent = 'Enter a link that starts with https://';
-  });
-  $('reset').addEventListener('click', () => {
-    $('file').value = $('url').value = '';
-    setBanner(DEFAULT_SRC, 'Default banner restored.');
-  });
 
   // Gold foil and ember particles
   let w = 0, h = 0, bits = [];
@@ -251,6 +232,66 @@ main{width:100%;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   reduced.addEventListener('change', e => setMotion(!e.matches));
   setMotion(!reduced.matches);
+})();
+</script>
+<canvas id="sky" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const sky = document.getElementById('sky'), c = sky.getContext('2d');
+  const still = () => document.body.classList.contains('still');
+  let sparks = [], last = performance.now(), wait = 0;
+  const size = () => { sky.width = innerWidth; sky.height = innerHeight; };
+  addEventListener('resize', size); size();
+
+  function burst(x, y, n = 70) {
+    const hue = [45, 45, 350, 215, 285][Math.random() * 5 | 0];
+    for (let i = 0; i < n; i++) {
+      // sqrt spreads sparks evenly across the disc instead of bunching at the centre
+      const a = Math.random() * 6.283, v = Math.sqrt(Math.random()) * 280;
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue });
+    }
+  }
+
+  (function draw(now) {
+    const dt = Math.max(0, Math.min((now - last) / 1000 || 0, .05));
+    last = now;
+    c.clearRect(0, 0, sky.width, sky.height);
+    if (still()) sparks = [];
+    else if ((wait -= dt) < 0) {
+      burst(sky.width * (.1 + Math.random() * .8), sky.height * (.08 + Math.random() * .4));
+      wait = .5 + Math.random() * .7;
+    }
+    c.globalCompositeOperation = 'lighter';
+    sparks = sparks.filter(p => (p.life -= dt * .7) > 0);
+    for (const p of sparks) {
+      p.vx *= 1 - 1.4 * dt;
+      p.vy = p.vy * (1 - 1.4 * dt) + 110 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      c.strokeStyle = `hsla(${p.hue},100%,68%,${p.life})`;
+      c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * .05, p.y - p.vy * .05); c.stroke();
+    }
+    requestAnimationFrame(draw);
+  })(last);
+
+  addEventListener('pointerdown', e => {
+    if (!still() && !e.target.closest('a,button')) burst(e.clientX, e.clientY, 90);
+  });
+
+  if (still()) return;
+  const gate = document.createElement('button');
+  gate.id = 'gate';
+  gate.innerHTML = '<b>2027</b><span>Tap to open your greeting</span>';
+  document.body.append(gate);
+  gate.addEventListener('click', () => {
+    gate.classList.add('gone');
+    document.body.classList.add('enter');
+    document.getElementById('card').click(); // same tap unlocks gyro on iPhone
+    [.2, .5, .8].forEach((px, i) => setTimeout(() => burst(innerWidth * px, innerHeight * .3, 110), 350 + i * 220));
+    setTimeout(() => { gate.remove(); }, 800);
+    // drop the entrance class so toggling motion later does not replay it
+    setTimeout(() => document.body.classList.remove('enter'), 2300);
+  });
 })();
 </script>
 </body>
